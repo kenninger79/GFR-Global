@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/layout.astro';
+import Header from '../../components/navigation.astro';
+import Hero from '../../components/principal.astro';
+import Servicios from '../../components/servicios.astro';
+import Regulaciones from '../../components/regulaciones.astro';
+import Contacto from '../../components/contacto.astro';
+import Nosotros from '../../components/nosotros.astro';
+import ResenasGoogle from '../../components/ResenasGoogle.astro'; // <-- 1. Importas el componente
+import WhatsApp from '../../components/whatsapp.astro';
+---
+
+<Layout
+  title="Global Financial Recovery Center - Recuperación Financiera Global Regulada"
+  lang="es"
+  description="Expertos en auditoría ética de fondos y recuperación de activos bajo normativas internacionales."
+>
+  <Header lang="es" />
+  <main>
+    <Hero lang="es" />
+        <ResenasGoogle lang="es" /> <!-- <-- 2. Lo agregas aquí al final del <main> -->
+    <Servicios lang="es" />
+    <Regulaciones lang="es" />
+    <Contacto lang="es" />
+    <Nosotros lang="es" />
+  </main>
+  <WhatsApp />
+</Layout>

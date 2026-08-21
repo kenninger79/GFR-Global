@@ -1,0 +1,49 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+// Configuración de textos por idioma
+const contenido = {
+  es: {
+    textoBoton: "¡Habla con un asesor!",
+    ariaLabel: "Contactar por WhatsApp",
+    mensajeWhatsapp: "Hola, me gustaría solicitar información sobre los servicios de auditoría y restitución de activos."
+  },
+  en: {
+    textoBoton: "Chat with an advisor!",
+    ariaLabel: "Contact via WhatsApp",
+    mensajeWhatsapp: "Hello, I would like to request information about audit and asset recovery services."
+  }
+};
+
+const t = contenido[lang] || contenido.es;
+
+// Número corporativo de la empresa sin el '+'
+const phoneNumber = "443308229591"; 
+const defaultMessage = encodeURIComponent(t.mensajeWhatsapp);
+const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
+---
+
+<!-- Botón Flotante de WhatsApp siempre extendido -->
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={t.ariaLabel}
+  class="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-3 px-5 py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_28px_rgba(37,211,102,0.6)] transition-all duration-300 transform hover:scale-105"
+>
+  <!-- Logo / Imagen de WhatsApp -->
+  <img 
+    src="/whatsapp.webp" 
+    alt=" " 
+    class="w-8 h-8 object-contain"
+  />
+
+  <!-- Texto visible de forma permanente -->
+  <span class="font-bold text-base whitespace-nowrap">
+    {t.textoBoton}
+  </span>
+</a>

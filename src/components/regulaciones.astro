@@ -1,0 +1,339 @@
+---
+import { ui } from '../i18n/diccionario.js';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const contenido = {
+  es: {
+    badge: "MARCO REGULATORIO INTERNACIONAL",
+    titulo: "Organismos y Normativas Globales",
+    subtitulo: "Operamos alineados con las directrices, estándares y marcos técnicos de las principales entidades internacionales en materia financiera, judicial y tributaria.",
+    categorias: {
+      estabilidad: "Organismos de Estabilidad Financiera y Comercio",
+      bancarios: "Reguladores Bancarios",
+      valores: "Reguladores del Mercado de Valores y Prevención del Delito",
+      pagosCripto: "Sistemas de Pagos, Blockchain y Criptoactivos",
+      cooperacion: "Cooperación Judicial y Financiera",
+      tributarios: "Organismos Tributarios Internacionales",
+      normalizacion: "Organismos de Normalización Técnica"
+    },
+    items: {
+      wto: { sigla: "OMC / WTO", nombre: "Organización Mundial del Comercio", desc: "Establece las normas globales que rigen el comercio transfronterizo entre naciones." },
+      fsb: { sigla: "FSB", nombre: "Financial Stability Board", desc: "Consejo de Estabilidad Financiera encargado de coordinar autoridades financieras nacionales y fijar estándares." },
+      bis: { sigla: "BIS", nombre: "Bank for International Settlements", desc: "Banco de Pagos Internacionales; fomenta la cooperación monetaria y financiera internacional." },
+      imf: { sigla: "FMI / IMF", nombre: "Fondo Monetario Internacional", desc: "Promueve la estabilidad financiera mundial y el crecimiento económico sostenible." },
+      wb: { sigla: "BM / WB", nombre: "Banco Mundial", desc: "Organismo multilateral de asistencia financiera y técnica para países en desarrollo." },
+      
+      iadi: { sigla: "IADI", nombre: "International Association of Deposit Insurers", desc: "Asociación Internacional de Aseguradores de Depósitos; mejora la eficacia de los sistemas de garantía de depósitos." },
+      bcbs: { sigla: "BCBS / CSBB", nombre: "Basel Committee on Banking Supervision", desc: "Comité de Supervisión Bancaria de Basilea; principal emisor de estándares globales para la regulación prudencial bancaria." },
+      
+      iosco: { sigla: "IOSCO", nombre: "International Organization of Securities Commissions", desc: "Coordinador mundial de reguladores bursátiles (como FCA en UK, SEC en EEUU, CNMV en España)." },
+      fatf: { sigla: "GAFI / FATF", nombre: "Financial Action Task Force", desc: "Grupo de Acción Financiera Internacional emisor de estándares contra el blanqueo de capitales y la financiación del terrorismo." },
+      egmont: { sigla: "Egmont Group", nombre: "Grupo Egmont", desc: "Red internacional que reúne a las Unidades de Inteligencia Financiera (UIF) de más de 170 países para el intercambio de información." },
+      
+      swift: { sigla: "SWIFT & WB Payments", nombre: "Sistemas de Pagos Globales", desc: "Redes interbancarias e iniciativas del World Bank Payments Forum para la infraestructura de pagos globales." },
+      ba: { sigla: "BA", nombre: "Blockchain Association", desc: "Representa a las principales empresas del sector blockchain, participando activamente en debates regulatorios." },
+      gbbc: { sigla: "GBBC", nombre: "Global Blockchain Business Council", desc: "Consejo Empresarial Mundial que impulsa políticas públicas y estándares técnicos para activos digitales." },
+      cbdc: { sigla: "CBDC Working Groups", nombre: "Grupos de Trabajo sobre Moneda Digital del Banco Central", desc: "Redes de cooperación interinstitucional entre bancos centrales destinadas al diseño y regulación de monedas digitales soberanas." },
+      
+      interpol: { sigla: "INTERPOL", nombre: "Organización Internacional de Policía Criminal", desc: "Facilita la cooperación policial mundial y el control del crimen transfronterizo." },
+      europol: { sigla: "EUROPOL", nombre: "Agencia de la UE para la Cooperación Policial", desc: "Especializado en la investigación de delitos financieros transnacionales y el rastreo de ilícitos relacionados con criptoactivos en Europa." },
+      
+      ciatBadge: "Organismo Clave",
+      ciat: { sigla: "CIAT", nombre: "Centro Interamericano de Administraciones Tributarias", desc: "Creado en 1967, reúne a 41 países miembros de América, Europa, África y Asia. Coordina la cooperación técnica fiscal, intercambio de información, economía digital, criptomonedas, BEPS y transparencia fiscal en colaboración con la OCDE, FMI y Banco Mundial." },
+      taxud: { sigla: "DG TAXUD (Unión Europea)", nombre: "Dirección General de Fiscalidad y Unión Aduanera", desc: "Órgano de la Comisión Europea encargado de armonizar el IVA, coordinar impuestos especiales, impulsar el intercambio automático de información tributaria y combatir el fraude en la economía digital." },
+      ecofin: { sigla: "ECOFIN (Unión Europea)", nombre: "Consejo de Asuntos Económicos y Financieros", desc: "Reúne a los Ministros de Economía y Finanzas de la UE. Es el órgano político donde se aprueban las reformas tributarias, la cooperación fiscal y la regulación financiera del bloque." },
+      
+      iso: { sigla: "ISO", nombre: "International Organization for Standardization", desc: "Publica estándares internacionales aplicables a tecnologías blockchain, seguridad de la información, gestión de datos y servicios financieros." },
+      iec: { sigla: "IEC", nombre: "International Electrotechnical Commission", desc: "Desarrolla estándares técnicos internacionales para tecnologías digitales, interoperabilidad y ciberseguridad." }
+    }
+  },
+  en: {
+    badge: "INTERNATIONAL REGULATORY FRAMEWORK",
+    titulo: "Global Organizations & Standards",
+    subtitulo: "We operate in alignment with the guidelines, standards, and technical frameworks of leading international financial, judicial, and tax entities.",
+    categorias: {
+      estabilidad: "Financial Stability & Trade Bodies",
+      bancarios: "Banking Regulators",
+      valores: "Securities Regulators & Crime Prevention",
+      pagosCripto: "Payment Systems, Blockchain & Crypto-Assets",
+      cooperacion: "Judicial & Financial Cooperation",
+      tributarios: "International Tax Bodies",
+      normalizacion: "Technical Standardization Bodies"
+    },
+    items: {
+      wto: { sigla: "WTO", nombre: "World Trade Organization", desc: "Establishes global rules governing cross-border trade between nations." },
+      fsb: { sigla: "FSB", nombre: "Financial Stability Board", desc: "Coordinates national financial authorities and develops global financial stability standards." },
+      bis: { sigla: "BIS", nombre: "Bank for International Settlements", desc: "Fosters international monetary and financial cooperation among central banks." },
+      imf: { sigla: "IMF", nombre: "International Monetary Fund", desc: "Promotes global financial stability and sustainable economic growth." },
+      wb: { sigla: "WB", nombre: "World Bank", desc: "Multilateral organization providing financial and technical assistance to developing nations." },
+      
+      iadi: { sigla: "IADI", nombre: "International Association of Deposit Insurers", desc: "Enhances the effectiveness of deposit insurance systems worldwide." },
+      bcbs: { sigla: "BCBS", nombre: "Basel Committee on Banking Supervision", desc: "Primary global standard-setter for the prudential regulation of banks." },
+      
+      iosco: { sigla: "IOSCO", nombre: "International Organization of Securities Commissions", desc: "Global coordinator for securities regulators (such as FCA in UK, SEC in US, CNMV in Spain)." },
+      fatf: { sigla: "FATF", nombre: "Financial Action Task Force", desc: "International standard-setter for combating money laundering and terrorist financing." },
+      egmont: { sigla: "Egmont Group", nombre: "Egmont Group", desc: "Global network uniting Financial Intelligence Units (FIUs) across 170+ countries for information sharing." },
+      
+      swift: { sigla: "SWIFT & WB Payments", nombre: "Global Payment Systems", desc: "Interbank networks and World Bank Payments Forum initiatives for global payment infrastructure." },
+      ba: { sigla: "BA", nombre: "Blockchain Association", desc: "Represents leading blockchain companies, actively engaging in regulatory policy discussions." },
+      gbbc: { sigla: "GBBC", nombre: "Global Blockchain Business Council", desc: "Global industry association driving public policy and technical standards for digital assets." },
+      cbdc: { sigla: "CBDC Working Groups", nombre: "Central Bank Digital Currency Working Groups", desc: "Inter-institutional cooperation networks for sovereign digital currency design and regulation." },
+      
+      interpol: { sigla: "INTERPOL", nombre: "International Criminal Police Organization", desc: "Facilitates global police cooperation and cross-border crime prevention." },
+      europol: { sigla: "EUROPOL", nombre: "EU Agency for Law Enforcement Cooperation", desc: "Specializes in cross-border financial crime investigation and crypto-asset asset tracing in Europe." },
+      
+      ciatBadge: "Key Organization",
+      ciat: { sigla: "CIAT", nombre: "Inter-American Center of Tax Administrations", desc: "Founded in 1967, bringing together 41 member countries across the Americas, Europe, Africa, and Asia. Coordinates technical tax cooperation, information exchange, digital economy, crypto, BEPS, and tax transparency." },
+      taxud: { sigla: "DG TAXUD (European Union)", nombre: "Directorate-General for Taxation and Customs Union", desc: "European Commission body responsible for VAT harmonization, tax cooperation, and combating digital economy fraud." },
+      ecofin: { sigla: "ECOFIN (European Union)", nombre: "Economic and Financial Affairs Council", desc: "Gathers EU Finance Ministers to approve tax policy reforms, financial regulation, and economic policy." },
+      
+      iso: { sigla: "ISO", nombre: "International Organization for Standardization", desc: "Develops international standards for blockchain technologies, information security, and financial services." },
+      iec: { sigla: "IEC", nombre: "International Electrotechnical Commission", desc: "Prepares international technical standards for digital technologies, interoperability, and cybersecurity." }
+    }
+  }
+};
+
+const t = contenido[lang] || contenido.es;
+---
+
+<section id="regulaciones" class="py-20 bg-[#c6c5c5] text-[#0b121e] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de la Sección -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <span class="bg-[#0b121e] text-[#ebce91] text-xs sm:text-sm tracking-widest font-bold uppercase px-3 py-1 rounded-full inline-block">
+        {t.badge}
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0b121e] tracking-tight">
+        {t.titulo}
+      </h2>
+      <p class="text-gray-800 text-base sm:text-lg font-medium leading-relaxed">
+        {t.subtitulo}
+      </p>
+    </div>
+
+    <div class="space-y-12">
+
+      <!-- 1. ORGANISMOS DE ESTABILIDAD FINANCIERA Y COMERCIO -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.estabilidad}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.wto.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.wto.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.wto.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.fsb.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.fsb.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.fsb.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.bis.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.bis.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.bis.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.imf.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.imf.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.imf.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.wb.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.wb.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.wb.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. REGULADORES BANCARIOS -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.bancarios}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.iadi.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.iadi.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.iadi.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.bcbs.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.bcbs.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.bcbs.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. REGULADORES DEL MERCADO DE VALORES Y PREVENCIÓN DEL DELITO -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.valores}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.iosco.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.iosco.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.iosco.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.fatf.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.fatf.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.fatf.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.egmont.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.egmont.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.egmont.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. SISTEMAS DE PAGOS, BLOCKCHAIN Y CRIPTOACTIVOS -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.pagosCripto}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.swift.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.swift.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.swift.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.ba.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.ba.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.ba.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.gbbc.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.gbbc.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.gbbc.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200 lg:col-span-3">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.cbdc.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.cbdc.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.cbdc.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5. COOPERACIÓN JUDICIAL Y FINANCIERA -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.cooperacion}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.interpol.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.interpol.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.interpol.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.europol.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.europol.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.europol.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 6. ORGANISMOS TRIBUTARIOS INTERNACIONALES -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.tributarios}</h3>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Destacado CIAT -->
+          <div class="bg-white rounded-xl p-6 shadow-md border-2 border-[#ebce91] lg:col-span-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.ciat.sigla}</span>
+                <span class="bg-[#ebce91] text-[#0b121e] text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">{t.items.ciatBadge}</span>
+              </div>
+              <h4 class="text-lg font-bold text-[#0b121e] mb-2">{t.items.ciat.nombre}</h4>
+              <p class="text-slate-700 text-sm font-medium leading-relaxed">
+                {t.items.ciat.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.taxud.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.taxud.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium leading-relaxed">
+              {t.items.taxud.desc}
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.ecofin.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.ecofin.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium leading-relaxed">
+              {t.items.ecofin.desc}
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 7. ORGANISMOS DE NORMALIZACIÓN TÉCNICA -->
+      <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-400/60">
+          <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e]">{t.categorias.normalizacion}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.iso.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.iso.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.iso.desc}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <span class="text-xs font-bold text-[#0066cc] uppercase tracking-wider">{t.items.iec.sigla}</span>
+            <h4 class="text-lg font-bold text-[#0b121e] mt-1 mb-2">{t.items.iec.nombre}</h4>
+            <p class="text-slate-700 text-sm font-medium">{t.items.iec.desc}</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

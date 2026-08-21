@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.webp';
+import { ui } from '../i18n/diccionario.js';
+
+interface Props {
+  lang?: keyof typeof ui;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = (ui[lang] || ui['es']) as Record<string, string>;
+
+// Determina la ruta alterna para cambiar de idioma
+const currentPath = Astro.url.pathname;
+const alternateLang = lang === 'es' ? 'en' : 'es';
+const alternatePath = currentPath.includes(`/${lang}`)
+  ? currentPath.replace(`/${lang}`, `/${alternateLang}`)
+  : `/${alternateLang}/`;
+---
+
+<header class="fixed top-0 left-0 w-full z-50 bg-[#0b121e] backdrop-blur-md border-b border-[#ebce91]/20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    
+    <!-- 1. Contenedor Izquierdo: Logo GFR -->
+    <div class="flex-none flex items-center shrink-0">
+      <a href={`/${lang}/`} class="flex items-center">
+        <Image
+          src={logoImg}
+          alt="Logo GFR Global"
+          class="h-12 w-auto object-contain"
+        />
+      </a>
+    </div>
+
+    <!-- 2. Contenedor Central: Menú de Escritorio (Oculto en móvil) -->
+    <nav class="hidden md:flex items-center justify-center gap-6 lg:gap-8 text-sm lg:text-base font-semibold flex-1">
+      <a href={`/${lang}/`} class="text-[#ebce91] hover:opacity-80 transition-opacity whitespace-nowrap">
+        {t['nav.inicio'] || (lang === 'en' ? 'Home' : 'Inicio')}
+      </a>
+      <a href={`/${lang}/#servicios`} class="text-[#ebce91] hover:opacity-80 transition-opacity whitespace-nowrap">
+        {t['nav.servicios'] || (lang === 'en' ? 'Services' : 'Servicios')}
+      </a>
+      <a href={`/${lang}/#regulaciones`} class="text-[#ebce91] hover:opacity-80 transition-opacity whitespace-nowrap">
+        {t['nav.regulaciones'] || (lang === 'en' ? 'Regulations' : 'Regulaciones')}
+      </a>
+      <a href={`/${lang}/#contacto`} class="text-[#ebce91] hover:opacity-80 transition-opacity whitespace-nowrap">
+        {t['nav.contacto'] || (lang === 'en' ? 'Contact' : 'Contacto')}
+      </a>
+      <a href={`/${lang}/#nosotros`} class="text-[#ebce91] hover:opacity-80 transition-opacity whitespace-nowrap">
+        {t['nav.nosotros'] || (lang === 'en' ? 'About Us' : 'Nosotros')}
+      </a>
+    </nav>
+
+    <!-- 3. Contenedor Central para Móvil / Derecho para Escritorio: Selector de Idioma -->
+    <div class="flex-1 md:flex-none flex justify-center md:justify-end items-center shrink-0">
+      <a href={alternatePath} class="text-[#ebce91] text-xs font-semibold px-3 py-1.5 rounded border border-[#ebce91]/40 hover:bg-[#ebce91]/10 transition-colors uppercase">
+        {lang === 'es' ? 'EN' : 'ES'}
+      </a>
+    </div>
+
+    <!-- 4. Contenedor Derecho: Menú Hamburguesa (Solo visible en móvil) -->
+    <div class="flex-none flex items-center md:hidden shrink-0">
+      <button 
+        id="mobile-menu-btn" 
+        type="button"
+        aria-label="Toggle Navigation Menu" 
+        class="text-[#ebce91] p-2 hover:bg-[#ebce91]/10 rounded focus:outline-none transition-colors"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Menú Desplegable Móvil -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0b121e] border-b border-[#ebce91]/20 px-4 pt-2 pb-6 space-y-3">
+    <a href={`/${lang}/`} class="mobile-nav-link block text-[#ebce91] font-semibold py-2 hover:bg-[#ebce91]/10 px-3 rounded">
+      {t['nav.inicio'] || (lang === 'en' ? 'Home' : 'Inicio')}
+    </a>
+    <a href={`/${lang}/#servicios`} class="mobile-nav-link block text-[#ebce91] font-semibold py-2 hover:bg-[#ebce91]/10 px-3 rounded">
+      {t['nav.servicios'] || (lang === 'en' ? 'Services' : 'Servicios')}
+    </a>
+    <a href={`/${lang}/#regulaciones`} class="mobile-nav-link block text-[#ebce91] font-semibold py-2 hover:bg-[#ebce91]/10 px-3 rounded">
+      {t['nav.regulaciones'] || (lang === 'en' ? 'Regulations' : 'Regulaciones')}
+    </a>
+    <a href={`/${lang}/#contacto`} class="mobile-nav-link block text-[#ebce91] font-semibold py-2 hover:bg-[#ebce91]/10 px-3 rounded">
+      {t['nav.contacto'] || (lang === 'en' ? 'Contact' : 'Contacto')}
+    </a>
+    <a href={`/${lang}/#nosotros`} class="mobile-nav-link block text-[#ebce91] font-semibold py-2 hover:bg-[#ebce91]/10 px-3 rounded">
+      {t['nav.nosotros'] || (lang === 'en' ? 'About Us' : 'Nosotros')}
+    </a>
+  </div>
+</header>
+
+<script>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const links = document.querySelectorAll('.mobile-nav-link');
+
+    if (btn && menu && iconOpen && iconClose) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+          menu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        } else {
+          menu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      });
+
+      // Cierra el menú móvil al hacer clic en cualquiera de sus enlaces
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+    }
+  }
+
+  setupMobileMenu();
+  document.addEventListener('astro:after-swap', setupMobileMenu);
+</script>

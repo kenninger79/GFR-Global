@@ -1,0 +1,46 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  lang: 'es' | 'en';
+  description: string;
+}
+
+const { title, lang, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth bg-gfr-bg text-white selection:bg-gfr-gold selection:text-gfr-bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+<link rel="icon" type="image/x-icon" href="/logo.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Astro Router para transiciones visuales nativas fluidas -->
+    <ViewTransitions /> 
+  </head>
+<!-- Reemplaza el bg oscuro por el nuevo color -->
+<body class="bg-[#c6c5c5] text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+  <slot />
+</body>    
+    <style is:global>
+      /* Barra de scroll personalizada con los colores corporativos */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0B131E;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #C5A862;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a3874b;
+      }
+    </style>
+  </body>
+</html>

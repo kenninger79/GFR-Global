@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=/es/">
+    <title>Redirigiendo...</title>
+    <script>
+        // Redirección basada en el idioma del navegador
+        var language = window.navigator.userLanguage || window.navigator.language;
+        if (language.startsWith('en')) {
+            window.location.href = "/en/";
+        } else {
+            window.location.href = "/es/";
+        }
+    </script>
+</head>
+<body>
+    <p>Redirigiendo a la versión en español... Si no se redirige automáticamente, <a href="/es/">haz clic aquí</a>.</p>
+</body>
+</html>

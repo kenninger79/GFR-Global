@@ -1,0 +1,201 @@
+---
+import { ui } from '../i18n/diccionario.js';
+
+interface Props {
+  lang?: keyof typeof ui;
+}
+
+const { lang = 'es' } = Astro.props;
+const currentLang = (lang && lang in ui) ? lang : 'es';
+const t = ui[currentLang] as Record<string, string>;
+
+// Título principal con fallback seguro
+const mainTitle = t['hero.title'] || (currentLang === 'en' 
+  ? 'We get back what’s yours. We protect your future.' 
+  : 'Recuperamos lo que es tuyo. Protegemos tu futuro.');
+
+const titleParts = mainTitle.includes('.') ? mainTitle.split('.') : [mainTitle, ''];
+---
+
+<section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden bg-[#c6c5c5] text-slate-900">
+  <!-- FONDOS DECORATIVOS -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    <div class="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-amber-500/15 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-20 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[100px]"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+    <!-- FILA SUPERIOR -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        
+        <!-- Insignia Corporativa -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900 text-amber-400 text-xs font-semibold tracking-wide uppercase shadow-md">
+          <span class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+          </span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5 0 005 5h12a5 0 005-5l-3-9M6 6l7-3 7 3M6 6l7 3m7-3l-7 3" />
+          </svg>
+          <span>Global Financial Recovery Center</span>
+        </div>
+
+        <!-- Imagen -->
+        <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-300/80 max-w-2xl mx-auto lg:mx-0 group">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <img
+            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop"
+            alt="Reunión ejecutiva y consultoría financiera corporativa"
+            class="w-full h-64 sm:h-80 object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute bottom-3 left-4 z-20">
+            <span class="px-3 py-1 rounded-full bg-slate-900/80 text-amber-400 text-xs font-semibold backdrop-blur-md border border-amber-500/30">
+              {t['hero.badgeImage'] || (currentLang === 'en' ? 'Executive Legal Team' : 'Equipo Legal Ejecutivo')}
+            </span>
+          </div>
+        </div>
+
+        <!-- Título Principal con Fallback -->
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15]">
+          <span class="text-slate-900 block">
+            {titleParts[0]}{titleParts[0] ? '.' : ''}
+          </span>
+          {titleParts[1] && (
+            <span class="text-amber-600 block mt-1">
+              {titleParts[1]}.
+            </span>
+          )}
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="text-base sm:text-lg text-slate-800 max-w-2xl font-medium leading-relaxed mx-auto lg:mx-0">
+          {t['hero.subtitle'] || (currentLang === 'en' 
+            ? 'An ethical and transparent financial audit to ensure the safe recovery of your legitimate international assets.' 
+            : 'Auditoría financiera ética y transparente para la restitución segura de tus activos internacionales legales.')}
+        </p>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: Tarjeta Flotante -->
+      <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amber-500/20 to-blue-600/20 blur-xl opacity-80"></div>
+        
+        <div class="relative rounded-2xl bg-white/90 border border-slate-300 p-8 shadow-2xl backdrop-blur-xl space-y-8">
+          
+          <!-- Encabezado Tarjeta -->
+          <div class="flex items-center justify-between border-b border-slate-200 pb-5">
+            <div class="flex items-center gap-3">
+              <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 leading-none">Global Financial Recovery Center</h3>
+                <span class="text-xs text-slate-600 mt-1 block">
+                  {t['hero.cardSub'] || (currentLang === 'en' ? 'International Financial Defense' : 'Defensa Financiera Internacional')}
+                </span>
+              </div>
+            </div>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-700 font-mono border border-slate-300 font-semibold">ISO/SEC</span>
+          </div>
+
+          <!-- Pasos Estratégicos -->
+          <div class="space-y-6">
+            
+            <div class="flex items-start gap-4 group">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-amber-700 group-hover:border-amber-500 group-hover:text-amber-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-slate-900 text-base group-hover:text-amber-700 transition-colors">
+                  {t['hero.step1Title'] || (currentLang === 'en' ? 'Strategic analysis' : 'Análisis Estratégico')}
+                </h4>
+                <p class="text-sm text-slate-600 leading-snug">
+                  {t['hero.step1Desc'] || (currentLang === 'en' ? 'Technical feasibility assessment and legal due diligence.' : 'Evaluación de viabilidad técnica y auditoría del caso con presición jurídica.')}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 group">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-amber-700 group-hover:border-amber-500 group-hover:text-amber-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L5.6 15.12a2 2 0 00-1.18.12l-.4.19a2 2 0 00-1.02 1.77v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 00-1.02-1.77l-.572-.286z"/></svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-slate-900 text-base group-hover:text-amber-700 transition-colors">
+                  {t['hero.step2Title'] || (currentLang === 'en' ? 'Effective Management' : 'Gestión Efectiva')}
+                </h4>
+                <p class="text-sm text-slate-600 leading-snug">
+                  {t['hero.step2Desc'] || (currentLang === 'en' ? 'Design of a bespoke roadmap for asset recovery.' : 'Diseño de hoja de ruta personalizada para la reclamación de activos.')}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 group">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-amber-700 group-hover:border-amber-500 group-hover:text-amber-600 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-slate-900 text-base group-hover:text-amber-700 transition-colors">
+                  {t['hero.step3Title'] || (currentLang === 'en' ? 'Legal Support' : 'Acompañamiento Legal')}
+                </h4>
+                <p class="text-sm text-slate-600 leading-snug">
+                  {t['hero.step3Desc'] || (currentLang === 'en' ? 'Ongoing professional support throughout the financial process.' : 'Respaldo profesional continuo durante todo el proceso financiero.')}
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Banner Inferior Interno -->
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-between text-xs text-slate-700">
+            <span class="flex items-center gap-2 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              {t['hero.directAttention'] || (currentLang === 'en' ? 'Direct and Confidential Support' : 'Atención Directa y Confidencial')}
+            </span>
+            <a href={`/${currentLang}#contacto`} class="text-amber-700 hover:underline font-bold">
+              {t['hero.learnMore'] || (currentLang === 'en' ? 'Learn More' : 'Saber más')}
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FILA INFERIOR: Botones y Métricas -->
+    <div class="max-w-4xl mx-auto space-y-10 pt-6">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href={`/${currentLang}#contacto`} class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-amber-300 bg-slate-900 hover:bg-slate-800 transition-all duration-300 shadow-xl transform hover:-translate-y-0.5 text-center">
+          {t['hero.btnPrimary'] || (currentLang === 'en' ? 'Start Technical Analysis' : 'Iniciar Análisis Técnico')}
+        </a>
+        
+        <a href={`/${currentLang}#regulaciones`} class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-slate-900 bg-white/80 border border-slate-400 hover:border-slate-800 hover:bg-white transition-all duration-300 backdrop-blur-md shadow-sm text-center">
+          {t['hero.btnSecondary'] || (currentLang === 'en' ? 'View Regulations' : 'Ver Regulaciones')}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 border-t border-slate-400/60 pt-8 text-center max-w-3xl mx-auto">
+        <div class="space-y-1">
+          <p class="text-3xl sm:text-4xl font-extrabold text-amber-700 tracking-tight">{t['hero.metric1Value'] || '100%'}</p>
+          <p class="text-sm sm:text-base font-bold text-slate-800 tracking-wide">{t['hero.metric1Label'] || (currentLang === 'en' ? 'Confidential' : 'Confidencial')}</p>
+        </div>
+        <div class="space-y-1">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{t['hero.metric2Value'] || 'Legal'}</p>
+          <p class="text-sm sm:text-base font-bold text-slate-800 tracking-wide">{t['hero.metric2Label'] || (currentLang === 'en' ? 'Ethical Audit' : 'Auditoría Ética')}</p>
+        </div>
+        <div class="space-y-1">
+          <p class="text-3xl sm:text-4xl font-extrabold text-amber-700 tracking-tight">{t['hero.metric3Value'] || 'Global'}</p>
+          <p class="text-sm sm:text-base font-bold text-slate-800 tracking-wide">{t['hero.metric3Label'] || (currentLang === 'en' ? 'Asset Recovery' : 'Restitución Activos')}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

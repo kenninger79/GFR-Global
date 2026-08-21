@@ -1,0 +1,467 @@
+---
+import { ui } from '../i18n/diccionario.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const contenido = {
+  es: {
+    subtitulo: "SOBRE NUESTRA FIRMA",
+    titulo: "Quiénes Somos",
+    parrafo1: "Global Financial Recovery Center es un centro de gestión financiera y legal de alcance internacional, especializado en la recuperación integral de activos, análisis patrimonial avanzado y blindaje de operaciones transfronterizas.",
+    parrafo2: "Operamos bajo un marco regulatorio estricto para garantizar la máxima transparencia, ética y efectividad. Nuestra presencia en los principales nodos financieros del mundo permite a nuestros clientes navegar con total confianza en entornos normativos complejos.",
+    parrafo3: "Con un equipo multidisciplinario experto en arbitraje corporativo y finanzas internacionales, transformamos vulnerabilidades operativas en oportunidades de estabilidad y crecimiento sostenible a largo plazo.",
+    equipoTitulo: "Estructura Organizacional y Equipo de Trabajo",
+    equipoSubtitulo: "Conozca a los directivos y especialistas a cargo de nuestras áreas clave de gestión.",
+    pie: {
+      oficina: "Oficina",
+      mapa: "Ver mapa",
+      contacto: "Datos De Contacto",
+      tel: "Tel:",
+      email: "E-mail:",
+      cuentas: "Consultas de Cuentas y Facturación:",
+      horario: "Horario De Funcionamiento",
+      dias: "Lunes a Vie: 08:00 - 18:00",
+      horaLocal: "Hora Local"
+    },
+    departamentos: [
+      {
+        nombre: "Dirección General",
+        empleados: [
+          { nombre: "Jonathan Bier", ref: "JXB02610", cargo: "Director General", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Samuel Tomas Capstick", ref: "SXC86619", cargo: "Director de Operaciones", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Diane Jane Tincknell", ref: "DJT01266", cargo: "Director de Estrategia", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Amy Elizabeth Grovit", ref: "AEH01071", cargo: "Director de Operaciones Internacionales", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento Jurídico",
+        empleados: [
+          { nombre: "Lauren Cosgrove", ref: "LXC00270", cargo: "Director Jurídico", foto: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "David Mathew Penny", ref: "DMP01083", cargo: "Coordinador de casos internacionales", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Richard Isaac Harris", ref: "RIH00011", cargo: "Abogado Senior de Litigios Internacionales", foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Donald MacKechnie", ref: "DXM01896", cargo: "Coordinador de Asuntos Regulatorios", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Investigación Financiera",
+        empleados: [
+          { nombre: "Paul Louis Miller", ref: "PLM00004", cargo: "Director de Investigación Financiera", foto: "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Brenda Jane Santimano", ref: "BJS00004", cargo: "Abogada especialista en activos digitales", foto: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Samuel William Smith", ref: "SXS0105", cargo: "Investigador Financiero Senior", foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Lucía Gómez Villamor", ref: "LXG00167", cargo: "Analista de Inteligencia Financiera", foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Análisis Blockchain (Forense Blockchain)",
+        empleados: [
+          { nombre: "Troy Larry Rohrbaugh", ref: "TLR01016", cargo: "Director de Análisis Blockchain", foto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Larry Hierons", ref: "LXH00049", cargo: "Analista Blockchain Senior", foto: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Stuart James Collings", ref: "SJC01387", cargo: "Especialista en Trazabilidad Blockchain", foto: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Elizabeth Cecilia Sheldon", ref: "EXS07907", cargo: "Investigador de Criptoactivos", foto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Ciberseguridad y Forense Digital",
+        empleados: [
+          { nombre: "Cecilia Evans", ref: "CXE01227", cargo: "Director de Ciberseguridad", foto: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Francisco Félix Rodríguez Magdaleno", ref: "FFR00003", cargo: "Especialista en Informática Forense", foto: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Christopher Johannes Guth", ref: "CFG01014", cargo: "Analista de Ciberinteligencia", foto: "https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Ana Rebecca", ref: "AXR01372", cargo: "Ingeniero de Respuesta a Incidentes", foto: "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Cumplimiento (AML/KYC)",
+        empleados: [
+          { nombre: "Ana de la Quintana", ref: "AXD01780", cargo: "Director de Cumplimiento", foto: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Leticia Carolina Espinal", ref: "LCE01010", cargo: "Oficial de Cumplimiento", foto: "https://images.unsplash.com/photo-1573497019236-17f8177b81e8?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Nicola Karina Christina Horlick", ref: "NKH01003", cargo: "Analista de Debida Diligencia (KYC)", foto: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Petra Leveton", ref: "PXL00256", cargo: "Especialista en Riesgo Regulatorio", foto: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Gestión de Casos",
+        empleados: [
+          { nombre: "Hans Erich Helmut Benenga", ref: "HEB01027", cargo: "Director de Gestión de Casos", foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Christopher Melvin McPherson", ref: "CMM00032", cargo: "Gerente de Casos", foto: "https://images.unsplash.com/photo-1492446845049-9c50cc313f00?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Agustín Fernández Escrihuela", ref: "AXF01531", cargo: "Especialista en Trazabilidad de Activos", foto: "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Gary Barnes", ref: "GXB00033", cargo: "Analista de Casos", foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento de Relaciones Institucionales",
+        empleados: [
+          { nombre: "Jerome Dawson", ref: "JXD00936", cargo: "Director de Relaciones Institucionales", foto: "https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Marios Pieroudis", ref: "MXP01632", cargo: "Gerente de Relaciones Gubernamentales", foto: "https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Señor Vladimir Dimitrov Spasov", ref: "VDS00005", cargo: "Gerente de Alianzas Estratégicas", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Roberto Vittorio Riccardo Falzoni", ref: "RVF01007", cargo: "Coordinador de Cooperación Internacional", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento Financiero y Administrativo",
+        empleados: [
+          { nombre: "Merve Arslan Pérez Ferrero", ref: "MXA26465", cargo: "Director Financiero", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Juan Luis Pérez Sendelbach", ref: "JLP01115", cargo: "Director Administrativo", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Catherine Blanc Adams", ref: "CXB01776", cargo: "Contador General", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Thomas Henry Roberts", ref: "THR01019", cargo: "Tesorero", foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Departamento Comercial y Atención al Cliente",
+        empleados: [
+          { nombre: "Adam Roy Goldhagen", ref: "ARG01137", cargo: "Director Comercial", foto: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Martin Bambridge", ref: "MDB01222", cargo: "Gerente de Desarrollo de Negocios", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Gabriel Schmidt", ref: "GXS00323", cargo: "Gerente de Atención al Cliente", foto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Roman Fetisov", ref: "RXF01413", cargo: "Ejecutivo de Cuentas Senior", foto: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=400&auto=format&fit=crop" }
+        ]
+      }
+    ]
+  },
+  en: {
+    subtitulo: "ABOUT OUR FIRM",
+    titulo: "Who We Are",
+    parrafo1: "Global Financial Recovery Center is an international financial and legal management center, specializing in comprehensive asset recovery, advanced wealth analysis, and cross-border protection.",
+    parrafo2: "We operate under a strict regulatory framework to ensure maximum transparency, ethics, and effectiveness. Our presence in the world's major financial hubs enables our clients to navigate complex regulatory environments with complete confidence.",
+    parrafo3: "With a multidisciplinary team expert in corporate arbitration and international finance, we transform operational vulnerabilities into long-term stability and sustainable growth.",
+    equipoTitulo: "Organizational Structure & Working Team",
+    equipoSubtitulo: "Meet our directors and specialists leading our key management departments.",
+    pie: {
+      oficina: "Office",
+      mapa: "View map",
+      contacto: "Contact Information",
+      tel: "Tel:",
+      email: "E-mail:",
+      cuentas: "Accounts, Billing & Invoice Enquiries:",
+      horario: "Operating Hours",
+      dias: "Mon to Fri: 08:00 - 18:00",
+      horaLocal: "Local Time"
+    },
+    departamentos: [
+      {
+        nombre: "Executive Management",
+        empleados: [
+          { nombre: "Jonathan Bier", ref: "JXB02610", cargo: "Managing Director", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Samuel Tomas Capstick", ref: "SXC86619", cargo: "Chief Operating Officer", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Diane Jane Tincknell", ref: "DJT01266", cargo: "Chief Strategy Officer", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Amy Elizabeth Grovit", ref: "AEH01071", cargo: "Director of International Operations", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Legal Department",
+        empleados: [
+          { nombre: "Lauren Cosgrove", ref: "LXC00270", cargo: "Chief Legal Officer", foto: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "David Mathew Penny", ref: "DMP01083", cargo: "International Case Coordinator", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Richard Isaac Harris", ref: "RIH00011", cargo: "Senior International Litigation Attorney", foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Donald MacKechnie", ref: "DXM01896", cargo: "Regulatory Affairs Coordinator", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Financial Investigation Department",
+        empleados: [
+          { nombre: "Paul Louis Miller", ref: "PLM00004", cargo: "Director of Financial Investigation", foto: "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Brenda Jane Santimano", ref: "BJS00004", cargo: "Digital Assets Legal Specialist", foto: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Samuel William Smith", ref: "SXS0105", cargo: "Senior Financial Investigator", foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Lucía Gómez Villamor", ref: "LXG00167", cargo: "Financial Intelligence Analyst", foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Blockchain Analysis Department (Blockchain Forensics)",
+        empleados: [
+          { nombre: "Troy Larry Rohrbaugh", ref: "TLR01016", cargo: "Director of Blockchain Analysis", foto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Larry Hierons", ref: "LXH00049", cargo: "Senior Blockchain Analyst", foto: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Stuart James Collings", ref: "SJC01387", cargo: "Blockchain Traceability Specialist", foto: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Elizabeth Cecilia Sheldon", ref: "EXS07907", cargo: "Crypto Assets Investigator", foto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Cybersecurity & Digital Forensics Department",
+        empleados: [
+          { nombre: "Cecilia Evans", ref: "CXE01227", cargo: "Chief Information Security Officer", foto: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Francisco Félix Rodríguez Magdaleno", ref: "FFR00003", cargo: "Computer Forensics Specialist", foto: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Christopher Johannes Guth", ref: "CFG01014", cargo: "Cyber Intelligence Analyst", foto: "https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Ana Rebecca", ref: "AXR01372", cargo: "Incident Response Engineer", foto: "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Compliance Department (AML/KYC)",
+        empleados: [
+          { nombre: "Ana de la Quintana", ref: "AXD01780", cargo: "Chief Compliance Officer", foto: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Leticia Carolina Espinal", ref: "LCE01010", cargo: "Compliance Officer", foto: "https://images.unsplash.com/photo-1573497019236-17f8177b81e8?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Nicola Karina Christina Horlick", ref: "NKH01003", cargo: "Due Diligence Analyst (KYC)", foto: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Petra Leveton", ref: "PXL00256", cargo: "Regulatory Risk Specialist", foto: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Case Management Department",
+        empleados: [
+          { nombre: "Hans Erich Helmut Benenga", ref: "HEB01027", cargo: "Director of Case Management", foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Christopher Melvin McPherson", ref: "CMM00032", cargo: "Case Manager", foto: "https://images.unsplash.com/photo-1492446845049-9c50cc313f00?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Agustín Fernández Escrihuela", ref: "AXF01531", cargo: "Asset Traceability Specialist", foto: "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Gary Barnes", ref: "GXB00033", cargo: "Case Analyst", foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Institutional Relations Department",
+        empleados: [
+          { nombre: "Jerome Dawson", ref: "JXD00936", cargo: "Director of Institutional Relations", foto: "https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Marios Pieroudis", ref: "MXP01632", cargo: "Government Relations Manager", foto: "https://images.unsplash.com/photo-1463453091185-61582044d556?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Señor Vladimir Dimitrov Spasov", ref: "VDS00005", cargo: "Strategic Partnerships Manager", foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Roberto Vittorio Riccardo Falzoni", ref: "RVF01007", cargo: "International Cooperation Coordinator", foto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Finance & Administrative Department",
+        empleados: [
+          { nombre: "Merve Arslan Pérez Ferrero", ref: "MXA26465", cargo: "Chief Financial Officer", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Juan Luis Pérez Sendelbach", ref: "JLP01115", cargo: "Chief Administrative Officer", foto: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Catherine Blanc Adams", ref: "CXB01776", cargo: "General Accountant", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Thomas Henry Roberts", ref: "THR01019", cargo: "Treasurer", foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" }
+        ]
+      },
+      {
+        nombre: "Commercial & Client Services Department",
+        empleados: [
+          { nombre: "Adam Roy Goldhagen", ref: "ARG01137", cargo: "Commercial Director", foto: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Martin Bambridge", ref: "MDB01222", cargo: "Business Development Manager", foto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Gabriel Schmidt", ref: "GXS00323", cargo: "Customer Service Manager", foto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&auto=format&fit=crop" },
+          { nombre: "Roman Fetisov", ref: "RXF01413", cargo: "Senior Account Executive", foto: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=400&auto=format&fit=crop" }
+        ]
+      }
+    ]
+  }
+};
+
+const t = contenido[lang] || contenido.es;
+
+// Nueva dirección codificada para la URL del mapa
+const nuevaDireccionQuery = encodeURIComponent("Chancery House, 53-64 Chancery Lane, London, WC2A 1QS, UK");
+const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${nuevaDireccionQuery}`;
+---
+
+<section id="nosotros" class="pt-28 pb-20 bg-[#c6c5c5] text-[#0b121e] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- 1. Presentación Principal Quiénes Somos -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+      
+      <!-- Columna Izquierda: Escudo Limpio -->
+      <div class="lg:col-span-5 flex justify-center items-center relative pt-8 sm:pt-12">
+        <svg class="absolute w-0 h-0" aria-hidden="true">
+          <defs>
+            <clipPath id="shield-clip" clipPathUnits="objectBoundingBox">
+              <path d="M 0.5,0 L 1,0.15 C 1,0.55 0.85,0.85 0.5,1 C 0.15,0.85 0,0.55 0,0.15 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div 
+          class="relative w-full max-w-[380px] aspect-[4/5] overflow-hidden group drop-shadow-xl"
+          style="clip-path: url(#shield-clip);"
+        >
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" 
+            alt="Centro Financiero Internacional - GFR Global" 
+            class="w-full h-full object-cover brightness-95 contrast-105 transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b121e]/40 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Contenido Informativo -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-2">
+          <span class="bg-[#0b121e] text-[#ebce91] text-xs sm:text-sm tracking-widest font-bold uppercase px-3 py-1 rounded-full inline-block">
+            {t.subtitulo}
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0b121e] tracking-tight">
+            {t.titulo}
+          </h2>
+        </div>
+
+        <div class="space-y-4 text-gray-800 leading-relaxed text-base sm:text-lg font-medium">
+          <p>{t.parrafo1}</p>
+          <p>{t.parrafo2}</p>
+          <p>{t.parrafo3}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2. Sección del Equipo Agrupado por Departamentos -->
+    <div class="pt-10 pb-12 border-t border-slate-300">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0b121e] tracking-tight mb-4">
+          {t.equipoTitulo}
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg font-medium">
+          {t.equipoSubtitulo}
+        </p>
+      </div>
+
+      <!-- Bloques por Departamento (Recuadros contenedores) -->
+      <div class="space-y-12">
+        {t.departamentos.map((depto) => (
+          <div class="bg-[#b8b7b7]/50 border border-slate-400/60 rounded-2xl p-6 sm:p-8 shadow-sm">
+            
+            <!-- Encabezado del Recuadro de Departamento -->
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-slate-400/60">
+              <div class="w-3 h-8 bg-[#0b121e] rounded-full"></div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0b121e] tracking-tight">
+                {depto.nombre}
+              </h3>
+            </div>
+
+            <!-- Grid de las 4 fichas dentro del recuadro del departamento -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {depto.empleados.map((miembro) => (
+                <div class="bg-white rounded-xl p-6 flex flex-col items-center text-center shadow-md border border-slate-200 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                  
+                  <!-- Foto Corporativa de Unsplash -->
+                  <div class="w-28 h-28 mb-5 rounded-full overflow-hidden bg-slate-100 flex-shrink-0 border-2 border-slate-300 shadow-inner">
+                    <img 
+                      src={miembro.foto} 
+                      alt={miembro.nombre} 
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <!-- Nombre -->
+                  <h4 class="text-base font-bold text-[#0066cc] mb-2 leading-snug">
+                    {miembro.nombre}
+                  </h4>
+
+                  <!-- Cargo -->
+                  <p class="text-slate-700 font-medium text-xs sm:text-sm mb-4">
+                    {miembro.cargo}
+                  </p>
+
+                  <!-- Referencia -->
+                  <div class="mt-auto pt-3 border-t border-slate-100 w-full text-xs text-slate-500 font-semibold">
+                    Ref: {miembro.ref}
+                  </div>
+
+                </div>
+              ))}
+            </div>
+
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 3. Sección de Datos de Contacto y Hora Local -->
+  <div class="bg-[#c6c5c5] text-[#0b121e] pt-12 pb-4 px-6 border-t border-slate-300 mt-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+      
+      <!-- Columna 1: Oficina -->
+      <div>
+        <h3 class="text-base font-bold mb-4 text-black">{t.pie.oficina}</h3>
+        <address class="not-italic space-y-1 text-slate-800 font-medium">
+          <p>Baker & Partners</p>
+          <p>Chancery House</p>
+          <p>53-64 Chancery Lane</p>
+          <p>London</p>
+          <p>United Kingdom</p>
+          <p>WC2A 1QS</p>
+        </address>
+        <div class="mt-3">
+          <a 
+            href={googleMapsUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="font-bold underline text-black hover:text-amber-600 transition-colors inline-block"
+          >
+            {t.pie.mapa}
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Datos De Contacto -->
+      <div>
+        <h3 class="text-base font-bold mb-4 text-black">{t.pie.contacto}</h3>
+        <div class="space-y-3 text-slate-800 font-medium">
+          <p>
+            <span class="font-bold text-black">{t.pie.tel}</span> +44 (0) 330 822 9591
+          </p>
+          <div>
+            <p class="font-bold text-black">{t.pie.email}</p>
+            <a href="mailto:info@globalfinancialrecoverycenter.org" class="hover:underline">
+              info@globalfinancialrecoverycenter.org
+            </a>
+          </div>
+          <div>
+            <p class="font-bold text-black">{t.pie.cuentas}</p>
+            <a href="mailto:accounts@bakerandpartners.com" class="hover:underline">
+              accounts@bakerandpartners.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna 3: Horario De Funcionamiento -->
+      <div>
+        <h3 class="text-base font-bold mb-4 text-black">{t.pie.horario}</h3>
+        <p class="text-slate-800 font-medium">
+          {t.pie.dias}
+        </p>
+      </div>
+
+      <!-- Columna 4: Hora Local (Londres) -->
+      <div class="flex flex-col items-start md:items-center justify-start">
+        <h3 class="text-base font-bold mb-4 text-black w-full md:text-center">{t.pie.horaLocal}</h3>
+        
+        <div class="flex flex-col items-center mt-2">
+          <!-- Ícono decorativo tipo reloj -->
+          <div class="w-16 h-16 rounded-2xl bg-slate-300/60 border border-slate-400/40 flex items-center justify-center mb-4 shadow-sm">
+            <svg class="w-8 h-8 text-slate-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <circle cx="12" cy="12" r="9" stroke-width="1.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 7v5l3 2" />
+            </svg>
+          </div>
+
+          <!-- Visualizador de la hora en tiempo real -->
+          <span id="london-clock" class="text-2xl font-bold tracking-wider text-black">
+            00:00:00
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Texto Informativo en la Esquina Inferior Izquierda -->
+    <div class="max-w-7xl mx-auto pt-8 mt-6 border-t border-slate-300/70 text-left">
+      <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-600/90">
+        Innovatech Solutions
+      </span>
+    </div>
+  </div>
+
+  <!-- Script para actualizar la hora de Londres en tiempo real -->
+  <script>
+    function updateLondonTime() {
+      const clockElement = document.getElementById('london-clock');
+      if (!clockElement) return;
+
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/London',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      clockElement.textContent = formatter.format(now);
+    }
+
+    // Actualizar inmediatamente y luego cada segundo
+    updateLondonTime();
+    setInterval(updateLondonTime, 1000);
+  </script>
+</section>

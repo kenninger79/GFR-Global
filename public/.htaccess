@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /
+
+# Si la solicitud no es un archivo ni un directorio existente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Redirigir a la versión con .html
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
